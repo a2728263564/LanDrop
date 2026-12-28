@@ -16,7 +16,13 @@
 | `docs/API.md` | — | HTTP API 与认证协议 |
 | `docs/DECOMPILE.md` | — | 拆包与静态审计完整报告 |
 
-Release `v1.8` 另附整份反编译产物 `LanDrop-1.8-decompiled.zip`（54 个类的 Dalvik 指令反汇编、全量字符串索引、签名证书）。
+Release `v1.8` 直接提供三个下载资产：
+
+- `LanDrop-1.8.apk` — Android 客户端
+- `LanDrop-Web-1.8.html` — 浏览器单文件网页版
+- `LanDrop-1.8-decompiled.zip` — 整份反编译产物（54 个类的 Dalvik 指令反汇编、全量字符串索引、签名证书）
+
+下载页：https://github.com/a2728263564/LanDrop/releases/tag/v1.8
 
 ## 功能拆解（基于 APK 反编译与前端逐项核对）
 
