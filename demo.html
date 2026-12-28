@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LanDrop 快传 2.0 · 点开即用演示</title>
+<style>
+:root{--bg:#0b0b1a;--card:#15152b;--card2:#1d1d38;--line:rgba(255,255,255,.09);--text:#f2f1ff;--sub:#9896b8;--a1:#7c5cff;--a2:#22d3ee;--ok:#34d399;--warn:#fbbf24;--danger:#fb7185;--grad:linear-gradient(135deg,#7c5cff,#22d3ee)}
+html[data-theme=light]{--bg:#f5f5fb;--card:#fff;--card2:#f0eff8;--line:rgba(20,20,50,.1);--text:#191930;--sub:#6c6a86}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 500px at 10% -10%,rgba(124,92,255,.22),transparent),radial-gradient(700px 500px at 100% 0%,rgba(34,211,238,.14),transparent),var(--bg);color:var(--text);min-height:100vh;padding-bottom:84px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,92,255,.4)}
+.logo svg{width:24px;height:24px;fill:#fff}
+h1{font-size:19px;margin:0;letter-spacing:.3px}
+h1 small{display:block;font-size:11.5px;font-weight:400;color:var(--sub)}
+.btn{border:0;border-radius:12px;padding:9px 14px;font:600 13px inherit;color:var(--text);background:var(--card2);cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{transform:translateY(-1px);border-color:var(--a1)}
+.btn.primary{background:var(--grad);color:#fff}
+.btn.danger{background:rgba(251,113,133,.16);color:var(--danger)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:9px}
+.banner{background:linear-gradient(90deg,rgba(124,92,255,.18),rgba(34,211,238,.12));border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:12.5px;color:var(--sub)}
+.banner b{color:var(--text)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--sub);padding:9px 6px;border-radius:10px;font:600 13px inherit;cursor:pointer}
+.tabs button.on{background:var(--grad);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:21px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--sub);font-size:11.5px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+input,select{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:10px;padding:8px 11px;font:inherit;outline:0}
+input:focus{border-color:var(--a1)}
+input[type=text],input[type=search]{flex:1;min-width:120px}
+.group-title{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.6px;margin:16px 4px 8px}
+.file{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:8px;transition:.16s}
+.file:hover{border-color:var(--a1)}
+.file.sel{border-color:var(--a2);background:rgba(34,211,238,.07)}
+.fic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.fmeta{min-width:0;flex:1}
+.fmeta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.fmeta small{color:var(--sub);font-size:11.5px}
+.star{cursor:pointer;font-size:18px;color:var(--sub);background:none;border:0;padding:0 4px}
+.star.on{color:var(--warn)}
+.act{display:flex;gap:5px;flex-wrap:wrap}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--sub);font-size:12.5px;margin-bottom:12px;transition:.2s}
+.drop.over{border-color:var(--a2);background:rgba(34,211,238,.08);color:var(--text)}
+.msg{padding:10px 12px;border-radius:13px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.msg .mh{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-bottom:4px}
+.msg .mt{white-space:pre-wrap;word-break:break-word}
+.codechip{display:inline-block;margin-top:6px;background:rgba(52,211,153,.14);color:var(--ok);border-radius:8px;padding:3px 9px;font:700 12px ui-monospace,monospace;cursor:pointer}
+.dev{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+.sw{width:44px;height:25px;border-radius:20px;background:var(--card2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#a7a5c4;transition:.2s}
+.sw.on{background:var(--grad)}
+.sw.on::after{left:22px;background:#fff}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item b{display:block;font-size:13.5px}
+.item small{display:block;color:var(--sub);font-size:11.5px}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--sub);border-radius:8px;padding:5px 10px;font:600 12px inherit;cursor:pointer}
+.seg button.on{background:var(--a1);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,34,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px;z-index:20}
+nav button{border:0;background:transparent;color:var(--sub);padding:8px 18px;border-radius:11px;font:600 13px inherit;cursor:pointer}
+nav button.on{background:var(--grad);color:#fff}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:9px 16px;border-radius:11px;font-size:12.5px;pointer-events:none;transition:.22s;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;padding:20px;z-index:50}
+#modal.show{display:grid}
+#modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:440px;width:100%;max-height:80vh;overflow:auto}
+#modal h3{margin:0 0 10px;font-size:16px}
+#modal pre{white-space:pre-wrap;word-break:break-word;background:var(--card2);padding:12px;border-radius:10px;font-size:12px;max-height:45vh;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10h-4a6 6 0 1 1-6-6V2zm-2 6l-4 4 4 4V8zm4 0v8l4-4-4-4z"/></svg></div>
+    <h1>LanDrop 快传 2.0 <small>点开即用演示 · by Aniyas xy</small></h1>
+    <div style="flex:1"></div>
+    <a class="btn primary" href="index.html">真实客户端 →</a>
+  </header>
+
+  <div class="banner">
+    <div><b>演示模式</b>：本页自带模拟数据，无需手机、无需安装，点开即可体验全部交互。真实传文件请点右上「真实客户端」或下载 HTML 到本地打开。</div>
+    <button class="btn sm" id="resetBtn">重置演示数据</button>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-t="files" class="on">文件</button>
+    <button data-t="msgs">消息</button>
+    <button data-t="devs">设备</button>
+    <button data-t="set">设置</button>
+  </div>
+
+  <section id="p-files">
+    <div class="stats">
+      <div class="stat"><b id="sCount">0</b><small>共享中的文件</small></div>
+      <div class="stat"><b id="sSize">0</b><small>占用空间</small></div>
+      <div class="stat"><b id="sTotal">0</b><small>累计收发</small></div>
+    </div>
+    <div class="drop" id="drop">拖拽文件到这里，或 <button class="btn sm primary" id="upBtn">选择文件上传</button> · 支持多选，演示中直接读取本地文件名与大小</div>
+    <div class="card">
+      <div class="row" style="margin-bottom:10px">
+        <input type="search" id="q" placeholder="搜索文件名…">
+        <select id="sort"><option value="time">最新</option><option value="old">最早</option><option value="big">最大</option><option value="small">最小</option><option value="name">名称</option></select>
+        <div class="seg" id="typeSeg"><button data-v="all" class="on">全部</button><button data-v="star">★ 收藏</button><button data-v="img">图片</button><button data-v="doc">文档</button></div>
+      </div>
+      <div class="row spread" style="margin-bottom:10px">
+        <div class="row"><button class="btn sm" id="selAll">全选</button><button class="btn sm" id="batchZip">打包下载</button><button class="btn sm danger" id="batchDel">批量删除</button><span id="selInfo" style="color:var(--sub);font-size:12px">已选 0 项</span></div>
+        <div class="seg" id="viewSeg"><button data-v="list" class="on">列表</button><button data-v="grid">宫格</button></div>
+      </div>
+      <div id="fileList"></div>
+    </div>
+  </section>
+
+  <section id="p-msgs" style="display:none">
+    <div class="card">
+      <div class="row" style="margin-bottom:10px"><b>局域网消息板</b><span style="flex:1"></span><button class="btn sm danger" id="clearMsgs">清空消息</button></div>
+      <div id="msgList"></div>
+      <div class="row" style="margin-top:12px"><input type="text" id="msgIn" placeholder="输入消息…（4–8 位验证码会被自动识别）"><button class="btn primary" id="sendMsg">发送</button></div>
+    </div>
+  </section>
+
+  <section id="p-devs" style="display:none">
+    <div class="group-title">在线设备 · 同 PIN 自动合并共享空间</div>
+    <div id="devList"></div>
+    <div class="card">
+      <div class="item"><div><b>热点自动检测</b><small>扫描 172.20.10.0–100 与安卓热点网段</small></div><button class="btn sm" id="hsScan">立即检测</button></div>
+      <div class="item"><div><b>局域网设备扫描</b><small>识别手机、电脑、电视、打印机、路由器</small></div><button class="btn sm" id="lanScan">重新扫描</button></div>
+      <div class="item"><div><b>端口占用检测</b><small>输入端口检查或扫描范围</small></div><div class="row"><input type="text" id="portIn" value="8888" style="max-width:90px"><button class="btn sm" id="chkPort">检测</button></div></div>
+    </div>
+  </section>
+
+  <section id="p-set" style="display:none">
+    <div class="group-title">本设备</div>
+    <div class="card">
+      <div class="item"><div><b>设备名称</b><small>其他人看到的名字</small></div><input type="text" id="devName" value="演示手机" style="max-width:180px"></div>
+      <div class="item"><div><b>外观</b><small>深色 / 浅色</small></div><div class="seg" id="themeSeg"><button data-v="dark" class="on">深色</button><button data-v="light">浅色</button></div></div>
+      <div class="item"><div><b>传输线程</b><small>4 MB 以上切块并发，可选 1–32</small></div><select id="threads"><option>1</option><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></div>
+      <div class="item"><div><b>提示音</b><small>收到文件或消息时轻响</small></div><div class="sw on" data-k="sound"></div></div>
+    </div>
+    <div class="group-title">主机设置</div>
+    <div class="card">
+      <div class="item"><div><b>访问密码</b><small>4–8 位数字，留空则不设密码</small></div><input type="text" id="pinIn" placeholder="未设置" style="max-width:130px"></div>
+      <div class="item"><div><b>多设备互联</b><small>同 PIN 的 LanDrop 手机共享空间</small></div><div class="sw on" data-k="mesh"></div></div>
+      <div class="item"><div><b>自动保存到手机</b><small>收到的文件存入「下载/LanDrop」</small></div><div class="sw on" data-k="autoSave"></div></div>
+      <div class="item"><div><b>发送前压缩照片</b><small>大于 1.5 MB 缩到 2560 像素并转 JPG</small></div><div class="sw" data-k="compress"></div></div>
+      <div class="item"><div><b>自动清理</b><small>定期删除较早共享文件</small></div><select id="cleanDays"><option value="0">从不</option><option value="1">1 天</option><option value="3">3 天</option><option value="7">7 天</option><option value="30">30 天</option></select></div>
+      <div class="item"><div><b>服务地址与二维码</b><small id="svcAddr">http://192.168.1.23:8888</small></div><button class="btn sm" id="showQr">放大二维码</button></div>
+    </div>
+    <div class="group-title">传输记录与数据</div>
+    <div class="card">
+      <div class="item"><div><b>手机剩余存储空间</b><small>42.6 GB 可用 / 128 GB</small></div><button class="btn sm" id="addRecord">模拟一次收发</button></div>
+      <div id="recordList"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sm danger" id="clearFiles">清空共享文件</button><button class="btn sm danger" id="clearRecords">清空传输记录</button></div>
+    </div>
+    <div style="text-align:center;color:var(--sub);font-size:12px;margin:22px 0 6px">LanDrop 快传 2.0 · 文件只在你的局域网内传输，不经过任何服务器</div>
+    <div style="text-align:center;font-size:12px;color:var(--sub)">by <b style="color:var(--text)">Aniyas xy</b></div>
+  </section>
+</div>
+
+<nav>
+  <button data-t="files" class="on">文件</button>
+  <button data-t="msgs">消息</button>
+  <button data-t="devs">设备</button>
+  <button data-t="set">设置</button>
+</nav>
+
+<div id="toast"></div>
+<div id="modal"><div class="box"><h3 id="mTitle"></h3><div id="mBody"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="mClose">关闭</button></div></div></div>
+<input type="file" id="fileInput" multiple hidden>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const fmt = n => n<1024 ? n+' B' : n<1048576 ? (n/1024).toFixed(1)+' KB' : n<1073741824 ? (n/1048576).toFixed(1)+' MB' : (n/1073741824).toFixed(2)+' GB';
+const now = () => new Date().toLocaleString('zh-CN',{hour12:false});
+const uid = () => 'F'+Math.random().toString(36).slice(2,9).toUpperCase();
+const COLORS = {img:'linear-gradient(135deg,#f472b6,#fb7185)',vid:'linear-gradient(135deg,#a855f7,#6366f1)',aud:'linear-gradient(135deg,#22d3ee,#34d399)',doc:'linear-gradient(135deg,#fbbf24,#f97316)',zip:'linear-gradient(135deg,#34d399,#059669)',code:'linear-gradient(135deg,#7c5cff,#5b8cff)',other:'linear-gradient(135deg,#64748b,#334155)'};
+function kind(name){const e=(name.split('.').pop()||'').toLowerCase();
+ if('jpg jpeg png gif webp heic bmp'.includes(e))return ['img','图片'];
+ if('mp4 mov mkv avi webm'.includes(e))return ['vid','视频'];
+ if('mp3 m4a wav flac aac'.includes(e))return ['aud','音频'];
+ if('zip rar 7z tar gz apk ipa'.includes(e))return ['zip','压缩/安装包'];
+ if('js ts json html css py java kt md txt pdf doc docx xls xlsx ppt pptx'.includes(e))return ['code','代码/文本'];
+ if('pdf doc docx xls xlsx ppt pptx txt md rtf epub'.includes(e))return ['doc','文档'];
+ return ['other','文件'];}
+function seed(){
+ return {
+  name:'演示手机', pin:'', sound:true, mesh:true, autoSave:true, compress:false, cleanDays:0, threads:8,
+  files:[
+   {id:uid(),name:'旅游照片_001.jpg',size:2841600,time:now(),from:'iPhone 小美',star:true,text:''},
+   {id:uid(),name:'项目方案_v2.pdf',size:1536000,time:now(),from:'演示手机',star:true,text:'LanDrop 2.0 项目方案\n\n1. 局域网点对点直传\n2. 多设备 Mesh 共享空间\n3. 断点续传与多线程传输'},
+   {id:uid(),name:'演示视频.mp4',size:128452608,time:now(),from:'Windows 电脑',star:false,text:''},
+   {id:uid(),name:'LanDrop-快传-2.0.apk',size:103306,time:now(),from:'演示手机',star:false,text:''},
+   {id:uid(),name:'会议记录.txt',size:8420,time:now(),from:'安卓平板',star:false,text:'会议记录：下周完成局域网快传 2.0 发布。\n验证码 834921'},
+   {id:uid(),name:'背景音乐.m4a',size:6428000,time:now(),from:'iPhone 小美',star:false,text:''}
+  ],
+  msgs:[
+   {from:'iPhone 小美',time:now(),text:'文件发过去了，注意查收！'},
+   {from:'Windows 电脑',time:now(),text:'你的验证码是 639204，五分钟内有效'},
+   {from:'安卓平板',time:now(),text:'多设备互联已开启，大家都能看到同一份文件'}
+  ],
+  devs:[
+   {name:'演示手机',type:'本机 · Android',ip:'192.168.1.23:8888',me:true},
+   {name:'iPhone 小美',type:'iPhone / iPad',ip:'172.20.10.2:8888',me:false},
+   {name:'Windows 电脑',type:'Windows 电脑 / NAS',ip:'192.168.1.108:8891',me:false},
+   {name:'安卓平板',type:'Android',ip:'192.168.1.56:8888',me:false}
+  ],
+  records:[
+   {name:'项目方案_v2.pdf',size:1536000,dir:'发送',time:now()},
+   {name:'旅游照片_001.jpg',size:2841600,dir:'收到',time:now()}
+  ],
+  tab:'files', query:'', sort:'time', type:'all', view:'list', sel:new Set(), statBytes:245760000
+ };
+}
+let S = seed();
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200);}
+function modal(title,body){$('#mTitle').textContent=title;$('#mBody').innerHTML=body;$('#modal').classList.add('show');}
+$('#mClose').onclick=()=>$('#modal').classList.remove('show');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show');};
+
+function render(){
+ $$('#tabs button,nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+ ['files','msgs','devs','set'].forEach(t=>$('#p-'+t).style.display=t===S.tab?'':'none');
+ if(S.tab==='files')renderFiles();
+ if(S.tab==='msgs')renderMsgs();
+ if(S.tab==='devs')renderDevs();
+ if(S.tab==='set')renderSet();
+}
+function renderFiles(){
+ const total=S.files.reduce((a,f)=>a+f.size,0);
+ $('#sCount').textContent=S.files.length;
+ $('#sSize').textContent=fmt(total);
+ $('#sTotal').textContent=fmt(S.statBytes);
+ let list=S.files.filter(f=>(!S.query||f.name.toLowerCase().includes(S.query.toLowerCase())) &&
+  (S.type==='all'||(S.type==='star'&&f.star)||(S.type==='img'&&kind(f.name)[0]==='img')||(S.type==='doc'&&['doc','code'].includes(kind(f.name)[0]))));
+ list.sort((a,b)=>S.sort==='time'?0:S.sort==='old'?0:S.sort==='big'?b.size-a.size:S.sort==='small'?a.size-b.size:a.name.localeCompare(b.name));
+ const box=$('#fileList');
+ $('#selInfo').textContent='已选 '+S.sel.size+' 项';
+ if(!list.length){box.innerHTML='<div style="text-align:center;color:var(--sub);padding:24px">没有符合条件的文件</div>';return;}
+ if(S.view==='grid'){
+  box.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">'+list.map(f=>{
+   const k=kind(f.name);return `<div class="card" style="margin:0;text-align:center;cursor:pointer" data-open="${f.id}">
+    <div class="fic" style="margin:0 auto 8px;width:48px;height:48px;background:${COLORS[k[0]]}">${k[1].slice(0,2)}</div>
+    <b style="display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.star?'★ ':''}${esc(f.name)}</b>
+    <small style="color:var(--sub)">${fmt(f.size)}</small></div>`;}).join('')+'</div>';
+ }else{
+  box.innerHTML=list.map(f=>{
+   const k=kind(f.name),sel=S.sel.has(f.id);
+   return `<div class="file ${sel?'sel':''}">
+    <input type="checkbox" data-sel="${f.id}" ${sel?'checked':''}>
+    <div class="fic" style="background:${COLORS[k[0]]}">${k[1].slice(0,2)}</div>
+    <div class="fmeta"><b>${f.star?'★ ':''}${esc(f.name)}</b><small>${fmt(f.size)} · ${esc(f.from)} · ${f.time}</small></div>
+    <button class="star ${f.star?'on':''}" data-star="${f.id}" title="收藏">★</button>
+    <div class="act">
+      <button class="btn sm" data-open="${f.id}">预览</button>
+      <button class="btn sm" data-dl="${f.id}">下载</button>
+      <button class="btn sm" data-qr="${f.id}">扫码</button>
+      <button class="btn sm" data-ren="${f.id}">重命名</button>
+      <button class="btn sm danger" data-del="${f.id}">删除</button>
+    </div></div>`;}).join('');
+ }
+ $$('[data-sel]').forEach(el=>el.onchange=()=>{S.sel.has(el.dataset.sel)?S.sel.delete(el.dataset.sel):S.sel.add(el.dataset.sel);renderFiles();});
+ $$('[data-star]').forEach(el=>el.onclick=()=>{const f=S.files.find(x=>x.id===el.dataset.star);f.star=!f.star;toast(f.star?'已收藏并置顶':'已取消收藏');renderFiles();});
+ $$('[data-open]').forEach(el=>el.onclick=()=>preview(el.dataset.open));
+ $$('[data-dl]').forEach(el=>el.onclick=()=>download(el.dataset.dl));
+ $$('[data-qr]').forEach(el=>el.onclick=()=>qr(el.dataset.qr));
+ $$('[data-ren]').forEach(el=>el.onclick=()=>rename(el.dataset.ren));
+ $$('[data-del]').forEach(el=>el.onclick=()=>del([el.dataset.del]));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function preview(id){const f=S.files.find(x=>x.id===id);if(!f)return;
+ modal('预览 · '+f.name, f.text?`<pre>${esc(f.text)}</pre><div style="color:var(--sub);font-size:12px;margin-top:8px">${fmt(f.size)} · 来自 ${esc(f.from)}</div>`:
+  `<div style="text-align:center;padding:30px 10px"><div class="fic" style="margin:0 auto 12px;width:76px;height:76px;font-size:18px;background:${COLORS[kind(f.name)[0]]}">${kind(f.name)[1]}</div><b>${esc(f.name)}</b><div style="color:var(--sub);font-size:12px;margin-top:6px">${fmt(f.size)} · 演示模式下显示文件信息，真实客户端支持图片/视频/音频/PDF/文本在线预览与左右滑动切换</div></div>`);}
+function download(id){const f=S.files.find(x=>x.id===id);if(!f)return;
+ const content=f.text||('LanDrop 演示文件：'+f.name+'\n大小：'+fmt(f.size)+'\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));a.download=f.name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000);S.records.unshift({name:f.name,size:f.size,dir:'下载',time:now()});toast('已开始下载 '+f.name);renderSet();}
+function qr(id){const f=S.files.find(x=>x.id===id);if(!f)return;
+ const url='http://'+S.devs[0].ip.split(':')[0]+':'+S.devs[0].ip.split(':')[1]+'/api/file/'+f.id;
+ modal('扫码下载 · '+f.name,`<div style="text-align:center"><div style="width:170px;height:170px;margin:0 auto 12px;background:repeating-conic-gradient(#191930 0% 25%,#fff 0% 50%) 50%/14px 14px;border:8px solid #fff;border-radius:8px"></div><small style="color:var(--sub);word-break:break-all">${esc(url)}</small><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm primary" id="copyLink">复制下载链接</button></div></div>`);
+ $('#copyLink').onclick=()=>copy(url,'下载链接已复制');}
+function rename(id){const f=S.files.find(x=>x.id===id);if(!f)return;
+ const n=prompt('重命名（跨手机同步生效）',f.name);if(n&&n.trim()){f.name=n.trim();toast('已重命名为 '+f.name);renderFiles();}}
+function del(ids){if(!ids.length)return;if(!confirm('彻底删除 '+ids.length+' 个文件？文件本体与已保存到「下载/LanDrop」的副本会一起删除，所有设备同步。'))return;
+ S.files=S.files.filter(f=>!ids.includes(f.id));ids.forEach(i=>S.sel.delete(i));toast('已彻底删除 '+ids.length+' 个文件');render();}
+function copy(t,msg){navigator.clipboard?.writeText(t).then(()=>toast(msg||'已复制')).catch(()=>toast(t));}
+
+function renderMsgs(){
+ $('#msgList').innerHTML=S.msgs.map(m=>`<div class="msg"><div class="mh"><b>${esc(m.from)}</b><span>${m.time}</span></div><div class="mt">${esc(m.text)}</div>${/\b\d{4,8}\b/.test(m.text)?`<div class="codechip" data-code="${(m.text.match(/\b\d{4,8}\b/)||[])[0]}">复制验证码 ${(m.text.match(/\b\d{4,8}\b/)||[])[0]}</div>`:''}</div>`).join('')||'<div style="text-align:center;color:var(--sub);padding:20px">暂无消息</div>';
+ $$('[data-code]').forEach(el=>el.onclick=()=>copy(el.dataset.code,'验证码已复制'));
+}
+function renderDevs(){
+ $('#devList').innerHTML=S.devs.map(d=>`<div class="dev"><span class="dot"></span><div style="flex:1"><b>${esc(d.name)} ${d.me?'<span style="color:var(--ok);font-size:11px">本机</span>':''}</b><small style="display:block;color:var(--sub)">${esc(d.type)} · ${esc(d.ip)}</small></div><span style="color:var(--ok);font-size:12px">在线</span></div>`).join('');
+}
+function renderSet(){
+ $('#devName').value=S.name;$('#pinIn').value=S.pin;$('#threads').value=String(S.threads);$('#cleanDays').value=String(S.cleanDays);
+ $$('.sw').forEach(el=>el.classList.toggle('on',!!S[el.dataset.k]));
+ $('#svcAddr').textContent='http://'+S.devs[0].ip;
+ $('#recordList').innerHTML='<div class="group-title">传输记录（最多 300 条）</div>'+(S.records.map(r=>`<div class="item"><div><b>${r.dir==='发送'?'↑':'↓'} ${esc(r.name)}</b><small>${fmt(r.size)} · ${r.dir} · ${r.time}</small></div></div>`).join('')||'<div style="color:var(--sub);font-size:12px">暂无记录</div>');
+}
+
+$$('#tabs button,nav button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();});
+$('#q').oninput=e=>{S.query=e.target.value;renderFiles();};
+$('#sort').onchange=e=>{S.sort=e.target.value;renderFiles();};
+$$('#typeSeg button').forEach(b=>b.onclick=()=>{S.type=b.dataset.v;$$('#typeSeg button').forEach(x=>x.classList.toggle('on',x===b));renderFiles();});
+$$('#viewSeg button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;$$('#viewSeg button').forEach(x=>x.classList.toggle('on',x===b));renderFiles();});
+$$('#themeSeg button').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.v;$$('#themeSeg button').forEach(x=>x.classList.toggle('on',x===b));});
+$('#selAll').onclick=()=>{S.sel.size===S.files.length?S.sel.clear():S.files.forEach(f=>S.sel.add(f.id));renderFiles();};
+$('#batchZip').onclick=()=>{const ids=S.sel.size?[...S.sel]:S.files.map(f=>f.id);if(!ids.length)return toast('没有可打包的文件');
+ const content=ids.map(i=>S.files.find(f=>f.id===i)).filter(Boolean).map(f=>f.name+'  '+fmt(f.size)).join('\n');
+ modal('打包下载 (ZIP)',`<div style="color:var(--sub);font-size:13px">演示模式共选中 ${ids.length} 个文件。真实客户端会把这些文件实时打包成一个 ZIP 下载。<pre>${esc(content)}</pre></div>`);};
+$('#batchDel').onclick=()=>del([...S.sel]);
+$('#upBtn').onclick=()=>$('#fileInput').click();
+$('#fileInput').onchange=e=>addFiles([...e.target.files]);
+const drop=$('#drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles([...e.dataTransfer.files]);};
+function addFiles(fs){fs.forEach(f=>{const item={id:uid(),name:f.name,size:f.size,time:now(),from:'本机（演示上传）',star:false,text:''};S.files.unshift(item);S.records.unshift({name:f.name,size:f.size,dir:'发送',time:now()});S.statBytes+=f.size;});toast('已添加 '+fs.length+' 个文件（演示）');render();}
+$('#sendMsg').onclick=()=>{const v=$('#msgIn').value.trim();if(!v)return;S.msgs.unshift({from:S.name,time:now(),text:v});$('#msgIn').value='';renderMsgs();toast('消息已发送');};
+$('#msgIn').onkeydown=e=>{if(e.key==='Enter')$('#sendMsg').click();};
+$('#clearMsgs').onclick=()=>{if(confirm('清空所有消息？')){S.msgs=[];renderMsgs();toast('消息已清空');}};
+$('#hsScan').onclick=()=>toast('热点扫描完成：172.20.10.2（iPhone 小美）在线');
+$('#lanScan').onclick=()=>toast('局域网扫描完成：发现 3 台 LanDrop 设备');
+$('#chkPort').onclick=()=>{const p=+$('#portIn').value;modal('端口占用检测',p>=1024&&p<=65535?`端口 <b>${p}</b>：${p===8888?'正在被 LanDrop 服务占用':'空闲'}`:'端口需在 1024–65535 之间');};
+$('#devName').onchange=e=>{S.name=e.target.value.trim()||'演示手机';toast('设备名称已更新');};
+$('#pinIn').onchange=e=>{S.pin=e.target.value.replace(/\D/g,'').slice(0,8);if(S.pin&&S.pin.length<4){S.pin='';toast('密码至少 4 位');}else toast(S.pin?'访问密码已设置':'已取消访问密码');};
+$('#threads').onchange=e=>{S.threads=+e.target.value;toast('传输线程已设为 '+S.threads);};
+$('#cleanDays').onchange=e=>{S.cleanDays=+e.target.value;toast(S.cleanDays?'自动清理 '+S.cleanDays+' 天前的共享文件':'已关闭自动清理');};
+$$('.sw').forEach(el=>el.onclick=()=>{S[el.dataset.k]=!S[el.dataset.k];el.classList.toggle('on',S[el.dataset.k]);toast('设置已更新');});
+$('#showQr').onclick=()=>modal('服务地址二维码',`<div style="text-align:center"><div style="width:180px;height:180px;margin:0 auto 12px;background:repeating-conic-gradient(#191930 0% 25%,#fff 0% 50%) 50%/14px 14px;border:8px solid #fff;border-radius:8px"></div><b>${$('#svcAddr').textContent}</b><div style="color:var(--sub);font-size:12px;margin-top:6px">其他设备扫码或输入该地址即可连接</div></div>`);
+$('#addRecord').onclick=()=>{const n=S.files[Math.floor(Math.random()*S.files.length)];S.records.unshift({name:n.name,size:n.size,dir:Math.random()>.5?'发送':'收到',time:now()});S.statBytes+=n.size;render();toast('已模拟一次收发');};
+$('#clearRecords').onclick=()=>{S.records=[];renderSet();toast('传输记录已清空');};
+$('#clearFiles').onclick=()=>{if(confirm('彻底删除所有共享文件？')){S.files=[];S.sel.clear();render();toast('共享文件已清空');}};
+$('#resetBtn').onclick=()=>{S=seed();render();toast('演示数据已重置');};
+render();
+})();
+</script>
+</body>
+</html>
